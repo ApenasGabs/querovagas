@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.15.0](https://github.com/ApenasGabs/querovagas/compare/v1.14.0...v1.15.0) (2026-11-30)
+
+### ✨ Features
+
+* **cv-match:** garantir cobertura das lacunas na trilha de estudos (Refs [#39](https://github.com/ApenasGabs/querovagas/issues/39)) ([#41](https://github.com/ApenasGabs/querovagas/issues/41)) ([8e1bb51](https://github.com/ApenasGabs/querovagas/commit/8e1bb515915dd06a3a763c898954bc71599845bd))
+
 ## [1.14.0](https://github.com/ApenasGabs/querovagas/compare/v1.13.1...v1.14.0) (2026-11-25)
 
 ### ✨ Features
