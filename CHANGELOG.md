@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.15.1](https://github.com/ApenasGabs/querovagas/compare/v1.15.0...v1.15.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **ui:** eliminar overflow horizontal em 320px/375px e melhorar acessibilidade do drawer (Refs [#40](https://github.com/ApenasGabs/querovagas/issues/40)) ([#42](https://github.com/ApenasGabs/querovagas/issues/42)) ([419af13](https://github.com/ApenasGabs/querovagas/commit/419af132afe83e3dc0428a9081f7c9dbb8a17d5a))
+
 ## [1.15.0](https://github.com/ApenasGabs/querovagas/compare/v1.14.0...v1.15.0) (2026-11-30)
 
 ### ✨ Features
