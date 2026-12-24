@@ -20,12 +20,12 @@ const DEV_TRUST_SECRET =
   "querovagas-community-auth-secret-key-2026";
 
 /** Token do servidor para a API do GitHub, ignorando tokens de build da Vercel (sem permissão). */
-export function serverGithubToken(): string | undefined {
+export const serverGithubToken = (): string | undefined => {
   return DEV_AUDIT_TOKEN && !DEV_AUDIT_TOKEN.startsWith("vercel_") ? DEV_AUDIT_TOKEN : undefined;
-}
+};
 
 /** Headers padrão para chamadas à API REST do GitHub. */
-export function githubApiHeaders(token?: string): Record<string, string> {
+export const githubApiHeaders = (token?: string): Record<string, string> => {
   const headers: Record<string, string> = {
     "User-Agent": "QueroVagas-DevTrustEngine/1.0",
     Accept: "application/vnd.github+json",
@@ -34,12 +34,12 @@ export function githubApiHeaders(token?: string): Record<string, string> {
     headers["Authorization"] = `Bearer ${token}`;
   }
   return headers;
-}
+};
 
 /**
  * Emite token assinado com HMAC-SHA256 para perfis com reputação comprovada
  */
-export function generateTrustToken(username: string): string {
+export const generateTrustToken = (username: string): string => {
   const timestamp = Date.now();
   const payload = `${username.trim().toLowerCase()}:${timestamp}`;
   const hmac = crypto
@@ -47,12 +47,12 @@ export function generateTrustToken(username: string): string {
     .update(payload)
     .digest("hex");
   return Buffer.from(`${payload}:${hmac}`).toString("base64url");
-}
+};
 
 /**
  * Valida a integridade e expiração do trust token
  */
-export function verifyTrustToken(token: string | undefined): { valid: boolean; username?: string } {
+export const verifyTrustToken = (token: string | undefined): { valid: boolean; username?: string } => {
   if (!token || typeof token !== "string") {
     return { valid: false };
   }
@@ -88,31 +88,31 @@ export function verifyTrustToken(token: string | undefined): { valid: boolean; u
   } catch {
     return { valid: false };
   }
-}
+};
 
 /** Lê o trust token do header `x-trust-token`, da query `trust_token` ou de um campo extra do corpo. */
-export function readTrustToken(req: Request, bodyToken?: unknown): string | undefined {
+export const readTrustToken = (req: Request, bodyToken?: unknown): string | undefined => {
   return (req.headers["x-trust-token"] || req.query.trust_token || bodyToken) as string | undefined;
-}
+};
 
 /** Em testes, a proteção só é aplicada quando o header `x-enforce-trust` é enviado. */
-export function isTestBypass(req: Request): boolean {
+export const isTestBypass = (req: Request): boolean => {
   return process.env.NODE_ENV === "test" && !req.headers["x-enforce-trust"];
-}
+};
 
 /** Verdadeiro quando a requisição traz trust token válido (ou está no bypass de teste). */
-export function isRequestTrusted(req: Request, bodyToken?: unknown): boolean {
+export const isRequestTrusted = (req: Request, bodyToken?: unknown): boolean => {
   return verifyTrustToken(readTrustToken(req, bodyToken)).valid || isTestBypass(req);
-}
+};
 
 /**
  * Avalia o grafo de conexões técnicas e validações de integridade do desenvolvedor
  */
-export async function checkDeveloperReputation(
+export const checkDeveloperReputation = async (
   candidateUsername: string,
   customToken?: string,
   candidateId?: number | string,
-): Promise<boolean> {
+): Promise<boolean> => {
   if (!candidateUsername) return false;
   const candidate = candidateUsername.trim().toLowerCase();
   const seedTarget = (DEV_AUDIT_SEED_USER || "ApenasGabs").trim().toLowerCase();
@@ -194,4 +194,4 @@ export async function checkDeveloperReputation(
 
   // O GitHub retorna HTTP 204 No Content se seguir, e 404 Not Found se não seguir
   return s1.status === 204 && s2.status === 204;
-}
+};

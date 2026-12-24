@@ -2,7 +2,7 @@ export const JOB_LIST_COLUMNS =
   "id,title,company,location,work_model,salary,contract_type,seniority_level,url,source,stack,scraped_at,is_tech";
 
 /** Converte uma linha da tabela `jobs` (snake_case) no contrato JSON da API (camelCase). */
-export function mapJobRow(row: Record<string, unknown>) {
+export const mapJobRow = (row: Record<string, unknown>) => {
   return {
     id: row.id,
     title: row.title,
@@ -19,4 +19,4 @@ export function mapJobRow(row: Record<string, unknown>) {
     description: row.description || undefined,
     isTech: row.is_tech ?? true,
   };
-}
+};

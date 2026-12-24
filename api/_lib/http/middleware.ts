@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 
 // CORS & Preflight handling
-export function corsMiddleware(req: Request, res: Response, next: NextFunction): void {
+export const corsMiddleware = (req: Request, res: Response, next: NextFunction): void => {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
   res.setHeader(
@@ -19,10 +19,10 @@ export function corsMiddleware(req: Request, res: Response, next: NextFunction):
   }
 
   next();
-}
+};
 
 // URL & Path Normalizer (handles Vercel rewrite ?path=... and direct calls without double-encoding)
-export function normalizeApiPath(req: Request, _res: Response, next: NextFunction): void {
+export const normalizeApiPath = (req: Request, _res: Response, next: NextFunction): void => {
   const qIndex = req.url.indexOf("?");
   let pathPart = qIndex !== -1 ? req.url.slice(0, qIndex) : req.url;
   let queryString = qIndex !== -1 ? req.url.slice(qIndex) : "";
@@ -49,4 +49,4 @@ export function normalizeApiPath(req: Request, _res: Response, next: NextFunctio
 
   req.url = `${pathPart}${queryString}`;
   next();
-}
+};
