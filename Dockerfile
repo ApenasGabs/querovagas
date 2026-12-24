@@ -23,6 +23,7 @@ RUN yarn install --production --frozen-lockfile && yarn cache clean
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/api ./api
 COPY --from=builder /app/server ./server
+COPY --from=builder /app/shared ./shared
 COPY --from=builder /app/data ./data
 
 EXPOSE 3006

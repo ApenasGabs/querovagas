@@ -194,7 +194,7 @@ describe("CompanyRadarModal", () => {
   });
 
   it("deve conter Agibank cadastrado com ATS Greenhouse no catálogo monitorado", async () => {
-    const { initialMonitoredCompanies } = await import("../../../data/monitoredCompanies");
+    const { initialMonitoredCompanies } = await import("../../../../shared/data/monitoredCompanies");
     const agibank = initialMonitoredCompanies.find((c) => c.slug === "agibank");
 
     expect(agibank).toBeDefined();

@@ -1,4 +1,3 @@
-import initialMonitoredCompanies from "../data/monitoredCompanies.ts";
 import type { ATSPlatform, Company, CompanyFilterParams, CompanySuggestionInput } from "../types/company";
 import { detectATS } from "../utils/atsDetector";
 
@@ -139,7 +138,7 @@ export class CompanyService {
       // Continua com fallback para catálogo local
     }
 
-    return this.getLocalFilteredCompanies(params);
+    return await this.getLocalFilteredCompanies(params);
   }
 
   /**
@@ -310,8 +309,13 @@ export class CompanyService {
     return Array.from(map.values());
   }
 
-  private getLocalFilteredCompanies(params: CompanyFilterParams): Company[] {
-    const baseList: Company[] = (initialMonitoredCompanies as Company[]).map((c) => ({
+  /**
+   * Último fallback (API e Supabase inacessíveis): carrega o catálogo compartilhado sob demanda,
+   * para que ele não seja baixado no fluxo normal.
+   */
+  private async getLocalFilteredCompanies(params: CompanyFilterParams): Promise<Company[]> {
+    const { initialMonitoredCompanies } = await import("../../shared/data/monitoredCompanies.ts");
+    const baseList: Company[] = initialMonitoredCompanies.map((c) => ({
       ...c,
       status: "MONITORED" as const,
     }));
