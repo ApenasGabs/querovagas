@@ -1,252 +1,128 @@
-# 🚀 Apenas Template - React + TypeScript + Vite + Tailwind CSS + daisyUI
+# QueroVagas
 
-Um template moderno, produtivo e completo para iniciar seus projetos React com tecnologias de ponta. Configurado com TypeScript, Vite, Tailwind CSS, daisyUI, testes, releases automáticas e ferramentas de qualidade de código.
+Agregador de vagas de tecnologia no Brasil. Um crawler coleta vagas direto das páginas de carreira das empresas (Gupy, Greenhouse, Lever, Workday, Ashby e outras ATSs), e o QueroVagas reúne tudo num lugar só, com filtros por stack, senioridade, modelo de trabalho e localização.
 
-> **Feito com muito ❤️ e preguiça de fazer tudo do zero**
+- **Produção:** https://vagasquentinhas.vercel.app
+- **Releases e changelog:** [CHANGELOG.md](./CHANGELOG.md) (gerado pelo semantic-release)
 
-[![GitHub release](https://img.shields.io/github/v/release/ApenasGabs/ApenasTemplate?style=flat-square)](https://github.com/ApenasGabs/ApenasTemplate/releases)
-[![License](https://img.shields.io/github/license/ApenasGabs/ApenasTemplate?style=flat-square)](./LICENSE)
+## Funcionalidades
 
-## 📚 Documentação
+- **Vagas:** listagem paginada com busca e filtros (`src/features/jobs`).
+- **Radar de Empresas:** confere se uma empresa já é monitorada, sugere novas empresas e vota em sugestões da comunidade (`src/features/companies`).
+- **CV Match:** compara o currículo (PDF) com a vaga usando IA, gera uma trilha de estudos para as lacunas, no modelo BYOK (a chave do usuário nunca é persistida) (`src/features/cvMatch`).
+- **Login da comunidade:** identificação via GitHub/Utterances, com emissão de *trust token* assinado (`src/features/auth`).
+- **Doações** via LivePix (`src/features/donation`).
 
-- [🚀 Guia de Configuração](./docs/SETUP.md) - Como configurar o template
-- [📝 Sistema de Release](./docs/RELEASE.md) - Como funciona o versionamento automático
-- [💻 Estrutura do Projeto](#-estrutura-do-projeto) - Organização dos arquivos
+## Stack
 
-## 🎯 Objetivos
+| Camada | Tecnologias |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, daisyUI 5, lucide-react |
+| API | Express 5 (Vercel Functions em `api/` ou servidor Node em `server/`) |
+| Dados | Supabase (Postgres + RLS) |
+| Analytics | PostHog (opcional) |
+| Qualidade | Vitest, Testing Library, Playwright, ESLint, semantic-release |
 
-Este template tem como objetivo fornecer uma base sólida e pronta para produção para projetos React, eliminando a necessidade de configurar manualmente:
+## Como rodar
 
-- ✅ Ambiente de desenvolvimento rápido e reativo (HMR instantâneo)
-- ✅ Tipagem estática completa com TypeScript
-- ✅ Styling elegante com Tailwind CSS + daisyUI
-- ✅ **Radar de Empresas & Comunidade**: Painel interativo para verificar se empresas estão monitoradas, indicar novas ATS e apoiar empresas na fila (inspirado no DevPedia)
-- ✅ Testes unitários com Vitest
-- ✅ Testes end-to-end com Playwright
-- ✅ Linting e formatação de código com ESLint
-- ✅ **Releases automáticas com Semantic Release**
-- ✅ **Changelog gerado automaticamente**
-- ✅ Build otimizado para produção
-- ✅ Estrutura de projeto bem organizada e escalável
-
-## 🛠️ Tecnologias Utilizadas
-
-### Frontend
-
-- **React 19.2.0** - Biblioteca JavaScript para UI reativa
-- **TypeScript 5.9.3** - Tipagem estática e segurança de tipos
-- **Vite 7.2.4** - Build tool ultra-rápido com HMR
-- **Tailwind CSS 4.1.18** - Framework CSS utility-first
-- **daisyUI 5.5.14** - Componentes elegantes para Tailwind
-
-### Ferramentas de Desenvolvimento
-
-- **Vitest 4.0.18** - Framework de testes unitários
-- **Playwright 1.58.0** - Testes end-to-end em múltiplos navegadores
-- **ESLint 9.39.1** - Linting e análise de código
-- **PostCSS 8.5.6** - Transformações CSS automatizadas
-
-## 📦 Como Começar
-
-### Pré-requisitos
-
-- Node.js 16+ instalado
-- npm ou yarn
-
-### Instalação
+Pré-requisito: **Node.js 22+**.
 
 ```bash
-# Clone o repositório
-git clone https://github.com/ApenasGabs/apenasTemplate.git
+yarn install            # ou npm install
+cp .env.example .env    # preencha as variáveis (veja abaixo)
 
-# Entre na pasta do projeto
-cd apenasTemplate
+# Terminal 1: API (o Vite encaminha /api para a porta 3005)
+PORT=3005 npm run server
 
-# Instale as dependências
-npm install
-```
-
-### Desenvolvimento
-
-```bash
-# Inicia o servidor de desenvolvimento (porta 5173)
+# Terminal 2: frontend com HMR em http://localhost:5173
 npm run dev
 ```
 
-O navegador abrirá automaticamente em `http://localhost:5173` com HMR habilitado.
-
-## 📝 Scripts Disponíveis
+### Docker
 
 ```bash
-# Desenvolvimento
-npm run dev              # Inicia servidor de desenvolvimento
-
-# Build
-npm run build            # Cria build otimizado para produção
-npm run preview          # Visualiza o build localmente
-
-# Testes
-npm run test             # Executa testes unitários com Vitest
-npm run test:ui          # Interface visual dos testes
-npm run test:coverage    # Relatório de cobertura de testes
-
-# Testes E2E
-npm run e2e              # Executa testes Playwright
-npm run e2e:ui           # Interface visual dos testes E2E
-npm run e2e:debug        # Modo debug dos testes
-npm run e2e:report       # Visualiza o relatório HTML
-
-# Linting
-npm run lint             # Verifica qualidade do código
-npm run lint:fix         # Corrige problemas automaticamente
+docker compose up -d --build   # app + API em http://localhost:3006 (healthcheck em /health)
 ```
 
-## 📂 Estrutura do Projeto
-
-```
-apenasTemplate/
-├── e2e/                          # Testes end-to-end
-│   ├── app.spec.ts              # Testes da página
-│   ├── counter.spec.ts          # Testes do contador
-│   ├── features.spec.ts         # Testes das features
-│   ├── advanced.spec.ts         # Testes avançados
-│   └── README.md                # Documentação E2E
-│
-├── src/
-│   ├── __tests__/               # Testes unitários
-│   │   └── example.test.ts
-│   ├── assets/                  # Imagens, fontes, etc.
-│   ├── App.tsx                  # Componente principal
-│   ├── main.tsx                 # Ponto de entrada
-│   └── index.css                # Estilos globais
-│
-├── public/                       # Arquivos estáticos
-├── playwright.config.ts         # Configuração Playwright
-├── tailwind.config.js           # Configuração Tailwind CSS
-├── tsconfig.json                # Configuração TypeScript
-├── vite.config.ts               # Configuração Vite
-└── eslint.config.js             # Configuração ESLint
-```
-
-## 🎨 Recursos Principais
-
-### Tailwind CSS + daisyUI
-
-Componentes elegantes e prontos para uso:
-
-- Navbar responsiva
-- Cards estilizados com links
-- Botões e badges
-- Alerts informativos
-- Grid responsivo
-- Temas pré-configurados (light, dark, cupcake)
-
-### TypeScript
-
-Tipagem completa em todo o projeto para maior segurança e melhor experiência de desenvolvimento.
-
-### Hot Module Replacement (HMR)
-
-Alterações no código são refletidas instantaneamente sem perder o estado da aplicação.
-
-### Testes Completos
-
-- **Vitest**: Testes unitários rápidos e confiáveis
-- **Playwright**: Testes end-to-end em navegadores reais (Chrome, Firefox, Safari, Mobile)
-
-## 🚀 Como Usar Este Template
-
-### 1. Clonar ou usar como template
+### Scripts
 
 ```bash
-# Via GitHub (use o botão "Use this template")
-# ou clone normalmente
-git clone https://github.com/ApenasGabs/apenasTemplate.git
+npm run dev            # frontend (Vite)
+npm run server         # API + bundle estático (Node, --experimental-strip-types)
+npm run build          # typecheck + build de produção
+npm run preview        # serve o build localmente
+npm run lint           # ESLint (lint:fix corrige)
+npm run test           # Vitest (test:ui, test:coverage)
+npm run e2e            # Playwright (e2e:ui, e2e:debug, e2e:report)
 ```
 
-### 2. Instalar dependências
+## Variáveis de ambiente
 
-```bash
-npm install
-```
+A lista completa, com comentários, está em [`.env.example`](./.env.example).
 
-### 3. Iniciar desenvolvimento
+| Variável | Onde | Uso |
+|---|---|---|
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | front + API | Projeto Supabase (a chave anon é pública; o acesso é controlado por RLS) |
+| `VITE_DATA_PROVIDER` | front | `supabase` ou `mock` |
+| `VITE_POSTHOG_KEY`, `VITE_POSTHOG_HOST` | front | Analytics (opcional) |
+| `VITE_WHATSAPP_CHANNEL_URL`, `VITE_LIVEPIX_USERNAME` | front | Canal de WhatsApp e doações (opcionais) |
+| `DEV_TRUST_SECRET` | API | Segredo HMAC dos trust tokens. Defina em produção |
+| `DEV_AUDIT_TOKEN` (`GITHUB_PAT`, `GITHUB_TRUST_TOKEN`) | API | Token GitHub somente leitura para as checagens de reputação (opcional) |
+| `DEV_AUDIT_SEED_USER` (`GITHUB_TRUST_ANCHOR`) | API | Usuário âncora do grafo de confiança |
+| `PORT` | servidor Node | Porta do `server/index.ts` (padrão 3006) |
 
-```bash
-npm run dev
-```
+Variáveis com prefixo `VITE_` vão para o bundle do navegador. Nunca coloque segredos nelas.
 
-### 4. Personalizar
-
-- Edite `src/App.tsx` para suas necessidades
-- Customize cores em `tailwind.config.js`
-- Adicione componentes em `src/`
-- Adicione testes em `src/__tests__/` e `e2e/`
-
-### 5. Build para produção
-
-```bash
-npm run build
-npm run preview  # Testar o build localmente
-```
-
-## 🔧 Personalizações Recomendadas
-
-### Adicionar novos temas daisyUI
-
-Edite `tailwind.config.js`:
-
-```javascript
-daisyui: {
-  themes: ["light", "dark", "cupcake", "bumblebee"],
-}
-```
-
-### Estender Tailwind Theme
-
-Adicione em `tailwind.config.js`:
-
-```javascript
-theme: {
-  extend: {
-    colors: {
-      primary: '#your-color',
-    },
-  },
-}
-```
-
-### Adicionar variáveis de ambiente
-
-Crie `.env` e `.env.local`:
+## Arquitetura
 
 ```
-VITE_API_URL=https://api.example.com
+api/
+├── index.ts                  # composição do app Express (middlewares + routers)
+└── _lib/                     # "_" impede a Vercel de tratar esses arquivos como funções
+    ├── config.ts             # cliente Supabase e configuração de ambiente
+    ├── cache.ts              # cache TTL em memória por instância
+    ├── trust.ts              # trust token (HMAC), reputação no GitHub, helpers de autorização
+    ├── http/middleware.ts    # CORS e normalização de caminho (rewrite /api/index?path=...)
+    ├── jobs/                 # mapeamento de linhas e filtros de localização
+    ├── companies/            # tipos, catálogo e armazenamento de sugestões
+    ├── cvMatch.ts, learningPath.ts
+    └── routes/               # jobs, auth, cvMatch, companies, suggestions, proxy
+server/                       # servidor Node standalone (Docker): /health, /api e bundle estático
+shared/data/                  # dados compartilhados entre API e front (catálogo de empresas)
+src/
+├── features/                 # jobs, companies, cvMatch, auth, donation
+├── services/                 # fontes de dados (Supabase/mock), analytics, empresas, auth
+├── components/, types/, utils/
+supabase/schema.sql           # tabelas, índices, RLS e funções RPC
+e2e/                          # testes Playwright
 ```
 
-Acesse em seus componentes:
+### Rotas da API
 
-```typescript
-const apiUrl = import.meta.env.VITE_API_URL
-```
+| Método | Rota | Descrição |
+|---|---|---|
+| GET/POST | `/api/jobs` | Lista paginada com filtros (`search`, `seniority`, `workModel`, `location`, `source`, `stack`, `page`, `pageSize`) |
+| GET | `/api/jobs/stats` | Totais por modelo, senioridade e fonte |
+| GET | `/api/jobs/popular-stacks` | Top 15 stacks |
+| GET | `/api/jobs/:id` | Detalhe da vaga |
+| POST | `/api/auth/verify-trust` | Valida o perfil (Utterances/GitHub) e emite o trust token |
+| GET | `/api/auth/session` | Sessão a partir do trust token |
+| POST | `/api/cv-match/analyze`, `/api/cv-match/learning-path` | CV Match e trilha de estudos (BYOK) |
+| GET | `/api/companies` | Radar: catálogo + empresas do banco + sugestões |
+| GET/POST | `/api/company-suggestions` | Lista ou cria sugestões da comunidade |
+| POST | `/api/company-suggestions/:id/upvote` | Voto em sugestão |
+| ALL | `/api/v1/*`, `/api/rest/v1/*` | Proxy para o PostgREST do Supabase |
 
-## 📚 Documentação e Recursos
+Hoje, `/api/jobs`, `/api/jobs/:id` e a contagem de vagas no radar exigem um trust token válido (header `x-trust-token`).
 
-- [React](https://react.dev)
-- [TypeScript](https://www.typescriptlang.org)
-- [Vite](https://vite.dev)
-- [Tailwind CSS](https://tailwindcss.com)
-- [daisyUI](https://daisyui.com)
-- [Vitest](https://vitest.dev)
-- [Playwright](https://playwright.dev)
-- [ESLint](https://eslint.org)
+### Catálogo de empresas
 
-## 📄 Licença
+O catálogo base fica **só** em `shared/data/monitoredCompanies.ts`:
+- **API:** usa como reserva quando a tabela `companies` do Supabase está inacessível;
+- **frontend:** carrega sob demanda (`import()`) apenas quando a API e o Supabase falham, então ele não entra no carregamento normal.
 
-Este projeto está sob a licença MIT.
+## Fluxo de contribuição
 
----
+Issue → branch (`feat/#<id>-slug`, `fix/#<id>-slug`, `chore/#<id>-slug`) → commits semânticos (`tipo(escopo): resumo (Refs #<id>)`) → Pull Request. O merge na `main` dispara o semantic-release (veja [docs/RELEASE.md](./docs/RELEASE.md)).
 
-**Desenvolvido por [@apenasgabs](https://github.com/apenasgabs)**
-
-Feito com muito ❤️ e preguiça de fazer tudo do zero
+Outros docs: [docs/SETUP.md](./docs/SETUP.md) · [docs/EXTENSIONS.md](./docs/EXTENSIONS.md)
