@@ -25,7 +25,7 @@ Agregador de vagas de tecnologia no Brasil. Um crawler coleta vagas direto das p
 
 ## Como rodar
 
-Pré-requisito: **Node.js 22+**.
+Pré-requisito: **Node.js 22.6+** (o servidor usa `--experimental-strip-types`).
 
 ```bash
 yarn install            # ou npm install
@@ -113,7 +113,13 @@ e2e/                          # testes Playwright
 | POST | `/api/company-suggestions/:id/upvote` | Voto em sugestão |
 | ALL | `/api/v1/*`, `/api/rest/v1/*` | Proxy para o PostgREST do Supabase |
 
-Hoje, `/api/jobs`, `/api/jobs/:id` e a contagem de vagas no radar exigem um trust token válido (header `x-trust-token`).
+Hoje, sem um trust token válido, a API **não retorna erro 401**:
+- `/api/jobs` responde `200` com a lista vazia (`total: 0`);
+- `/api/jobs/:id` responde `404`;
+- o radar zera o `activeJobsCount`;
+- o proxy devolve `[]` para consultas a `/jobs`.
+
+O token é lido do header `x-trust-token`, da query `trust_token` ou, só em `/api/jobs`, do campo `trustToken` do corpo ou da query.
 
 ### Catálogo de empresas
 
