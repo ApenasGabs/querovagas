@@ -5,6 +5,22 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.15.2](https://github.com/ApenasGabs/querovagas/compare/v1.15.1...v1.15.2) (2026-12-24)
+
+### 📚 Documentation
+
+* corrigir comportamento sem trust token e versão mínima do Node; incluir shared no tsconfig.node (Refs [#43](https://github.com/ApenasGabs/querovagas/issues/43)) ([71156b4](https://github.com/ApenasGabs/querovagas/commit/71156b4336c6b0377a6b999f93dc25a4643595d2))
+* README do QueroVagas e variáveis da API no .env.example (Refs [#43](https://github.com/ApenasGabs/querovagas/issues/43)) ([7e53dcb](https://github.com/ApenasGabs/querovagas/commit/7e53dcba79f65c92e4c1bba29b6eef24be5ab02a))
+
+### ♻️ Refactoring
+
+* **api:** modularizar api/index.ts e unificar catálogo de empresas (Refs [#43](https://github.com/ApenasGabs/querovagas/issues/43)) ([ed11a6d](https://github.com/ApenasGabs/querovagas/commit/ed11a6d6dd101de26cca880d4739d4437a2862b2))
+* **api:** usar arrow functions nos módulos extraídos (Refs [#43](https://github.com/ApenasGabs/querovagas/issues/43)) ([0d9e632](https://github.com/ApenasGabs/querovagas/commit/0d9e6321146b3240e76bc176cc87db9c7ea7704f))
+
+### 🧪 Tests
+
+* **api:** cobrir mapJobRow, helpers de trust, normalizeApiPath e catálogo único (Refs [#43](https://github.com/ApenasGabs/querovagas/issues/43)) ([91531de](https://github.com/ApenasGabs/querovagas/commit/91531de35de17a7f1353640a37f6e72bbcddcf02))
+
 ## [1.15.1](https://github.com/ApenasGabs/querovagas/compare/v1.15.0...v1.15.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
