@@ -1,7 +1,19 @@
-// Catálogo consolidado de empresas monitoradas pelas 25 ATSs
-import type { Company } from "../types/company";
+// Catálogo consolidado de empresas monitoradas pelas ATSs.
+// Fonte única compartilhada entre a API (fallback de GET /companies) e o
+// frontend (fallback offline carregado sob demanda). Não duplicar.
 
-export const initialMonitoredCompanies: Company[] = [
+export interface MonitoredCompanySeed {
+  id: string;
+  name: string;
+  slug: string;
+  ats: string;
+  careerUrl: string;
+  status: "MONITORED";
+  activeJobsCount: number;
+  hasTechJobs: boolean;
+}
+
+export const initialMonitoredCompanies: MonitoredCompanySeed[] = [
   {
     "id": "comp-gupy-govbr",
     "name": "#vemserGOVBR",

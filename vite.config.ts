@@ -75,7 +75,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         output: {
           manualChunks(id) {
-            if (id.includes("src/data/monitoredCompanies")) {
+            if (id.includes("shared/data/monitoredCompanies")) {
               return "monitored-companies";
             }
             if (id.includes("node_modules")) {
